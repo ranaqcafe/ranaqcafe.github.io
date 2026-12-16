@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="logo-cream.png"><link rel="apple-touch-icon" href="logo-cream.png">
+<title>منيو رَنَق</title>
+<meta name="claude:search" content="منيو مقهى قهوة مختصة لشاشة الآيباد في الفرع. شاشة ترحيب، ومنيو بتبويبات وصور حقيقية وأسعار، وسلة طلب تُرسل للفرع، وبطاقة ولاء بالأختام برقم الجوال مع لوحة للكاشير، وروابط التوصيل. تصميم زيتوني داكن هادئ ومريح للمس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: قريب وهادئ، كلمات قليلة تُقرأ من مسافة الكاونتر
+   IDEA: لوح منيو رَنَق على الكاونتر: ورق زيتوني داكن، والمخبوزات على صحنها الفضي
+   PICTURE: صور المخبوزات الحقيقية كبيرة في شبكة، والسعر واضح جنب كل صنف
+   COLOUR and TYPE: زيتوني ليلي #0E120B مع ألواح #1B2314، رملي #D6C0AB للسعر والاختيار؛ El Messiri للعناوين و Readex Pro للنص
+   LAYOUT: شاشة واحدة بلا تمرير للصفحة: شريط جانبي للباركود والتوصيل، ومنيو بتبويبات يمرّ داخله */
+:root{color-scheme:dark;--bg:#0E120B;--ol:#1B2314;--ol2:#26311C;--sand:#D6C0AB;--sand2:#E8D9C7;--ink:#F5EFE3;--sub:#BDB5A4;--dim:#857E70}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.7 "Readex Pro",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"El Messiri",serif;margin:0;line-height:1.25;font-weight:700}
+p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.main{display:flex;flex-direction:column;height:100%;min-height:0}
+.top{display:flex;align-items:center;gap:22px;padding:22px 32px 10px}
+.top img{height:54px;width:auto}.top .gr{color:var(--sub);font-size:17px}
+.top .open{margin-inline-start:auto;color:var(--dim);font-size:15px;direction:ltr}
+.tabs{display:flex;gap:10px;padding:10px 32px 18px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--ol);color:var(--sub);font:500 18px "Readex Pro";cursor:pointer;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--sand);color:var(--bg)}
+.grid{flex:1;min-height:0;overflow-y:auto;padding:4px 32px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;align-content:start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.grid::-webkit-scrollbar{display:none}
+.it{border:0;background:var(--ol);border-radius:30px;padding:0 0 18px;text-align:start;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s;animation:in .5s ease both}
+.it:active{transform:scale(.97)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.it .ph{aspect-ratio:1;display:grid;place-items:center;padding:12%}
+.it .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(0,0,0,.45))}
+.it h3{font-size:21px;padding:0 20px;color:var(--ink)}
+.it .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:2px 20px 0}.it .en{white-space:nowrap}
+.it .en{color:var(--dim);font-size:13px;direction:ltr}
+.it .pr{font:700 22px "El Messiri";color:var(--sand);white-space:nowrap}.it .pr small{font:400 13px "Readex Pro";color:var(--sub);margin-inline-start:4px}
+.it .pr.na{font:400 14px "Readex Pro";color:var(--dim)}
+.sig{background:var(--ol2)}
+.sig .tag{align-self:flex-start;margin:14px 18px 0;font:600 13px "Readex Pro";background:var(--sand);color:var(--bg);padding:3px 12px;border-radius:999px}
+</style>
+<div class="app">
+<div class="main">
+<header class="top"><img src="logo-cream.png" alt="رَنَق"><p class="gr" id="gr"></p><span class="open">5 AM – 2 AM</span></header>
+<div class="tabs" id="tabs" role="tablist" aria-label="أقسام المنيو"></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<style>
+.side{background:var(--ol);display:flex;flex-direction:column;gap:22px;padding:30px 26px;overflow-y:auto;scrollbar-width:none}
+.fr{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border:0;border-radius:24px;background:var(--sand);color:var(--bg);text-align:start;cursor:pointer}
+.fr img{width:46px;filter:brightness(.2)}.fr b{display:block;font:700 19px "El Messiri"}.fr small{font-size:14px;opacity:.75}
+.ord{background:var(--ol2);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:10px}.ord h3{font-size:20px}
+.olist{display:grid;gap:8px;max-height:34vh;overflow-y:auto}.olist .em{color:var(--dim);font-size:15px}
+.oi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:15.5px}.oi b{font-weight:500}.oi .q{display:flex;align-items:center;gap:6px}
+.oi .q button{width:36px;height:36px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.oi small{color:var(--dim);grid-column:1}
+.otot{font:700 22px "El Messiri";color:var(--sand);min-height:1.4em}.otot small{font:400 13px "Readex Pro";color:var(--sub);display:block}
+.br{display:grid;gap:4px;font-size:14px;color:var(--sub)}select,input{min-height:50px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);font:16px "Readex Pro";padding:0 14px;width:100%}
+.send{min-height:56px;border:0;border-radius:999px;background:var(--sand);color:var(--bg);font:600 17px "Readex Pro";cursor:pointer}.send:disabled{opacity:.35}
+.omsg{font-size:14.5px;color:var(--sub)}.omsg a{color:var(--sand);text-decoration:underline}
+.qr{background:var(--ol2);border-radius:28px;padding:20px;text-align:center}
+.qr img{width:150px;height:150px;margin:0 auto;border-radius:16px}
+.qr h3{font-size:21px;margin-top:14px}.qr p{color:var(--sub);font-size:14.5px;margin-top:2px}
+.del{display:grid;gap:10px}.del h3{font-size:18px;color:var(--sub);font-weight:600}
+.del a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;border-radius:18px;background:var(--bg);font-weight:500}
+.del a span{color:var(--dim);font-size:14px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+</style>
+<aside class="side" aria-label="طلبك والنقاط">
+<button type="button" class="fr" id="openF"><img src="logo-cream.png" alt=""><span><b>أصدقاء رَنَق</b><small>نقاطك وكوبك المجاني</small></span></button>
+<div class="ord"><h3>طلبك</h3><div id="olist" class="olist"></div>
+<div class="otot" id="otot"></div>
+<label class="br">الفرع<select id="obr"><option value="966530013772">عكاظ</option><option value="966550028116">النهضة</option></select></label>
+<button type="button" class="send" id="osend" disabled>أرسل الطلب للفرع</button><p class="omsg" id="omsg" role="status"></p></div>
+<div class="del"><h3>التوصيل</h3><a href="https://link.me/ranaqcafe">كيتا<span>الفرعين</span></a><a href="https://link.me/ranaqcafe">هنقرستيشن<span>النهضة</span></a></div>
+</aside>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,9,5,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.card{width:min(860px,92vw);background:var(--ol);border-radius:40px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet.on .card{transform:none}
+.card .ph{background:var(--ol2);display:grid;place-items:center;padding:12%;aspect-ratio:1}
+.card .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45))}
+.card .bd{padding:40px 36px;display:flex;flex-direction:column}
+.card h2{font-size:38px}.card .en{color:var(--dim);direction:ltr;text-align:right;margin-top:2px}
+.card .ds{color:var(--sub);margin-top:18px;font-size:19px}
+.card .pr{font:700 44px "El Messiri";color:var(--sand);margin-top:auto;padding-top:24px}.card .pr small{font:400 18px "Readex Pro";color:var(--sub);margin-inline-start:6px}
+.card .pr.na{font:400 18px "Readex Pro";color:var(--dim)}
+.card .x2{margin-top:10px;min-height:52px;border:0;border-radius:999px;background:var(--ol2);color:var(--ink);font:500 17px "Readex Pro";cursor:pointer}
+.card .x{margin-top:20px;min-height:58px;border:0;border-radius:999px;background:var(--sand);color:var(--bg);font:600 18px "Readex Pro";cursor:pointer}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card .ph{aspect-ratio:4/3}}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sname"><div class="card">
+<div class="ph"><img id="simg" src="" alt=""></div>
+<div class="bd"><h2 id="sname"></h2><p class="en" id="sen"></p><p class="ds" id="sds"></p><p class="pr" id="spr"></p><button type="button" class="x" id="sadd">أضف للطلب</button><button type="button" class="x2" id="sx">رجوع للمنيو</button></div>
+</div></div>
+
+<style>
+.lc{width:min(980px,94vw);background:var(--ol);border-radius:40px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
+.sheet.on .lc{transform:none}
+.lc h2{font-size:34px}.lc .sub{color:var(--sub);margin-top:6px}
+.lc form{display:grid;gap:12px;margin-top:22px}.lc form label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.lc .lmsg{color:var(--sand);min-height:1.5em;font-size:15px}
+.lcard{aspect-ratio:1.58;border-radius:30px;background:radial-gradient(90% 120% at 85% 0%,#4A5A36,var(--ol2) 65%);box-shadow:0 30px 60px rgba(0,0,0,.45);padding:26px;display:grid;grid-template-rows:auto 1fr auto;color:var(--sand2)}
+.lcard .hd{display:flex;justify-content:space-between;align-items:start}.lcard .hd img{height:50px}.lcard .hd b{font:700 21px "El Messiri";display:block}.lcard .hd span{font-size:14px;color:var(--sub);direction:ltr;display:block;text-align:right}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:center}
+.stamps i{aspect-ratio:1;border-radius:14px;background:rgba(14,18,11,.55);display:grid;place-items:center;transition:background .5s,transform .5s}
+.stamps i svg{width:50%;height:50%;opacity:.25}.stamps i.on{background:var(--sand);transform:rotate(-6deg)}.stamps i.on svg{opacity:1;color:var(--bg)}
+.lcard .ft{font-size:15px;color:var(--sub)}
+.staff{grid-column:1/-1;background:var(--ol2);border-radius:26px;padding:20px;display:none}.staff.on{display:block}
+.staff h3{font-size:20px}.staff .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.staff button{min-height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--sand);color:var(--bg);font:600 15px "Readex Pro";cursor:pointer}.staff button.g{background:var(--bg);color:var(--ink)}
+.orders{margin-top:16px;display:grid;gap:8px;max-height:30vh;overflow-y:auto}.orders div{background:var(--bg);border-radius:16px;padding:12px 14px;font-size:14.5px;color:var(--sub)}.orders b{color:var(--ink);font-weight:500}
+.pin{grid-column:1/-1;display:flex;justify-content:center;gap:8px}.pin button{border:0;background:none;color:var(--dim);font:400 14px "Readex Pro";cursor:pointer;min-height:44px}.pin input{width:120px;text-align:center}
+.lx{grid-column:1/-1;min-height:54px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font:500 17px "Readex Pro";cursor:pointer}
+@media(max-width:800px){.lc{grid-template-columns:1fr}}
+</style>
+<div class="sheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="ftitle"><div class="lc">
+<div><h2 id="ftitle">أصدقاء رَنَق</h2><p class="sub">سجّل برقم جوالك، ومع كل طلب تجمع ختم. الكوب العاشر علينا.</p>
+<form id="lform"><label>الاسم<input name="n" autocomplete="name" required></label><label>رقم الجوال<input name="ph" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" required></label><button class="send" type="submit">افتح بطاقتي</button><p class="lmsg" id="lmsg" role="status"></p></form></div>
+<div class="lcard" id="lcard"></div>
+<div class="staff" id="staff"><h3>لفريق رَنَق</h3><div class="row"><button type="button" data-a="add">أضف ختم</button><button type="button" data-a="redeem">سلّم الكوب المجاني</button><button type="button" class="g" data-a="undo">تراجع عن ختم</button></div>
+<h3 style="margin-top:20px">طلبات اليوم على هذا الجهاز</h3><div class="orders" id="orders"></div></div>
+<button type="button" class="lx" id="fx">رجوع للمنيو</button>
+<div class="pin" id="pinbox"><button type="button" id="pinbtn">دخول الفريق</button><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="الرمز" aria-label="رمز الفريق" hidden></div>
+</div></div>
+
+<style>
+.idle{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;text-align:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+.idle.on{opacity:1;pointer-events:auto}
+.idle img.lg{width:min(300px,40vw);margin:0 auto}
+.idle h1{font-size:clamp(34px,4vw,52px);margin-top:34px}
+.idle .gr{color:var(--sand);margin-top:14px;font-size:20px}
+.idle .tap{margin-top:48px;color:var(--dim);font-size:17px;animation:br 2.8s ease-in-out infinite}
+@keyframes br{50%{opacity:.35}}
+.idle .shelf{display:flex;justify-content:center;gap:4vw;margin-top:44px}
+.idle .shelf img{height:clamp(80px,11vh,120px);width:auto;filter:drop-shadow(0 16px 14px rgba(0,0,0,.45));opacity:0;animation:in 1s ease forwards}
+</style>
+<div class="idle on" id="idle" role="button" tabindex="0" aria-label="افتح المنيو">
+<div>
+<img class="lg" src="logo-cream.png" alt="رَنَق">
+<h1>اللحظات الجميلة بدايتها رَنَق</h1>
+<p class="gr" id="igr"></p>
+<div class="shelf"><img src="b-cheese-croissant.png" alt="" style="animation-delay:.2s"><img src="b-cinnabon.png" alt="" style="animation-delay:.4s"><img src="b-berry.png" alt="" style="animation-delay:.6s"><img src="b-almond.png" alt="" style="animation-delay:.8s"></div>
+<p class="tap">المس الشاشة لتصفّح المنيو</p>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* المنيو: الأسعار المعروفة من منيو رَنَق المعتمد، والباقي يُضاف لاحقًا */
+const M=[
+['sig',null,'وافل خلطة الوالدة','Signature Waffle',null,'وصفة البيت التي صارت توقيعنا، تُخبز عند الطلب.',true],
+['bake','b-cheese-croissant.png','كرواسون جبن','Cheese Croissant',14,'طبقات زبدية ووجه جبن محمّص.'],
+['bake','b-almond.png','كرواسون لوز','Almond Croissant',14,'محشو بكريمة اللوز ومغطى بشرائحه.'],
+['bake','b-pain-suisse.png','بان سويس','Pain Suisse',14,'كاسترد ناعم وقطع شوكولاتة بين الطبقات.'],
+['bake','b-labneh-honey.png','دانش لبنة وعسل','Labneh & Honey Danish',14,'لبنة وعسل وحبة البركة.'],
+['bake','b-cheese-tomato.png','دانش جبنة وطماطم','Cheese & Tomato Danish',14,'جبنة ذائبة وطماطم مشوية.'],
+['bake','b-labneh-zaatar.png','دانش لبنة وزعتر بالرمان','Labneh & Za’atar Danish',15,'لبنة وزعتر وحبات الرمان.'],
+['bake','b-cinnabon.png','سينابون رول بالبقان','Pecan Cinnamon Roll',18,'قرفة وكراميل ويعلوه البقان.'],
+['bake','b-berry.png','دانش مكس بيري','Mixed Berry Danish',19,'كاسترد وتوت طازج.'],
+['drink','p-latte.png','لاتيه','Latte',null,'إسبريسو مختص مع حليب مبخّر.'],
+['drink','p-caramel.png','كراميل مكياتو','Caramel Macchiato',null,'حليب وإسبريسو مع صوص الكراميل.'],
+['drink','p-matcha.png','ماتشا','Matcha Latte',null,'ماتشا ناعمة مع الحليب.'],
+['drink','p-americano.png','أمريكانو','Americano',null,'إسبريسو مختص صافٍ.'],
+['sweet','p-tiramisu.png','تيراميسو','Tiramisu',null,'طبقات ناعمة بالقهوة والكاكاو.'],
+['sweet','p-honeycake.png','كيكة العسل','Honey Cake',null,'طبقات العسل مع الكريمة.'],
+['sweet','p-brownie.png','براوني','Brownie',null,'براوني دافئ بالشوكولاتة.'],
+['sweet','p-cookie.png','كوكيز','Cookies',null,'كوكيز طري بقطع الشوكولاتة.']];
+const T=[['all','الكل'],['bake','المخبوزات'],['drink','المشروبات'],['sweet','الحلى']];
+let cur='all',si=null;
+const price=(p,big)=>p?`${p}<small>ريال</small>`:'السعر عند الكاشير';
+const draw=()=>{$('#tabs').innerHTML=T.map(([k,l])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}">${l}</button>`).join('');
+const list=M.map((m,i)=>[m,i]).filter(([m])=>cur==='all'||m[0]===cur||(m[0]==='sig'&&cur==='sweet'));
+$('#grid').innerHTML=list.map(([m,i],n)=>`<button type="button" class="it ${m[0]==='sig'?'sig':''}" data-i="${i}" style="animation-delay:${n*35}ms">${m[0]==='sig'?'<span class="tag">توقيعنا</span>':''}<div class="ph">${m[1]?`<img src="${m[1]}" alt="" loading="lazy">`:'<img src="logo-cream.png" alt="" style="width:60%;height:auto;filter:none;opacity:.9">'}</div><h3>${m[2]}</h3><div class="row"><span class="en">${m[3]}</span><span class="pr ${m[4]?'':'na'}">${price(m[4])}</span></div></button>`).join('');
+$('#grid').scrollTop=0};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;draw()}});
+draw();
+
+/* نافذة التفاصيل */
+const sheet=$('#sheet');
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;si=+b.dataset.i;const m=M[b.dataset.i];
+$('#simg').src=m[1]||'logo-cream.png';$('#simg').alt=m[2];$('#sname').textContent=m[2];$('#sen').textContent=m[3];$('#sds').textContent=m[5];
+const p=$('#spr');p.className='pr'+(m[4]?'':' na');p.innerHTML=price(m[4]);sheet.classList.add('on');$('#sx').focus()});
+const close=()=>sheet.classList.remove('on');
+$('#sx').addEventListener('click',close);sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+
+/* الطلب */
+const order={};const omsg=$('#omsg');
+const drawO=()=>{const ks=Object.keys(order).filter(k=>order[k]>0);
+$('#olist').innerHTML=ks.length?ks.map(k=>{const m=M[k];return `<div class="oi"><b>${m[2]}</b><span class="q"><button type="button" data-d="-1" data-k="${k}" aria-label="إنقاص">−</button>${order[k]}<button type="button" data-d="1" data-k="${k}" aria-label="زيادة">+</button></span><small>${m[4]?m[4]*order[k]+' ريال':'السعر عند الكاشير'}</small></div>`}).join(''):'<p class="em">اختر من المنيو وأضفه هنا.</p>';
+const tot=ks.reduce((s,k)=>s+(M[k][4]||0)*order[k],0),some=ks.some(k=>!M[k][4]);
+$('#otot').innerHTML=ks.length?`${tot} ريال${some?'<small>+ أصناف سعرها عند الكاشير</small>':''}`:'';$('#osend').disabled=!ks.length};
+$('#olist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;order[b.dataset.k]=Math.max(0,(order[b.dataset.k]||0)+ +b.dataset.d);drawO()});
+$('#sadd').addEventListener('click',()=>{if(si==null)return;order[si]=(order[si]||0)+1;drawO();close();omsg.textContent=''});
+$('#osend').addEventListener('click',async()=>{const ks=Object.keys(order).filter(k=>order[k]>0);if(!ks.length)return;
+const br=$('#obr'),brn=br.options[br.selectedIndex].text,ref='O'+Date.now().toString(36).toUpperCase().slice(-5);
+const lines=[`طلب استلام من الفرع (${brn}) — ${ref}`,...ks.map(k=>`${order[k]} × ${M[k][2]}`),`الإجمالي المعروف: ${ks.reduce((s,k)=>s+(M[k][4]||0)*order[k],0)} ريال`];
+const rec={ref,branch:brn,items:ks.map(k=>({n:M[k][2],q:order[k],p:M[k][4]})),at:Date.now()};if(db){try{await db.collection('orders').doc(ref).set(rec)}catch(e){}}else{const L=loc.get('ranaq-orders')||[];L.push(rec);loc.set('ranaq-orders',L.slice(-200))}
+omsg.innerHTML=`طلبك جاهز برقم ${ref}. <a href="https://wa.me/${br.value}?text=${encodeURIComponent(lines.join('\n'))}">أرسله للفرع عبر واتساب</a>`;
+ks.forEach(k=>delete order[k]);drawO()});
+drawO();
+
+/* أصدقاء رَنَق */
+const PIN='1127';
+const bean='<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 5.5c3 3 .5 9.5 7 13" stroke="#26311C" stroke-width="1.6" fill="none"/></svg>';
+const GOAL=10,fs=$('#fsheet'),lc=$('#lcard'),lmsg=$('#lmsg');let card=null,db=null,unsub=null,staff=false;
+const loc={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const norm=v=>String(v||'').replace(/\D/g,'').replace(/^966/,'0');
+const drawL=()=>{const n=card?card.stamps:0;lc.innerHTML=`<div class="hd"><div><b></b><span></span></div><img src="logo-cream.png" alt="رَنَق"></div><div class="stamps">${Array.from({length:GOAL},(_,i)=>`<i class="${i<n?'on':''}">${bean}</i>`).join('')}</div><p class="ft">${!card?'سجّل لتظهر بطاقتك هنا':n>=GOAL?'كوبك العاشر علينا، اطلبه من الكاشير':`باقي ${GOAL-n} على كوبك المجاني`}</p>`;
+lc.querySelector('b').textContent=card?card.name:'صديق رَنَق';lc.querySelector('.hd span').textContent=card?card.phone:'05x xxx xxxx'};
+const watch=ph=>{if(unsub){unsub();unsub=null}if(!db)return;unsub=db.collection('cards').doc(ph).onSnapshot(sn=>{if(sn.exists){card=sn.data();drawL()}},()=>{})};
+$('#lform').addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(e.target),ph=norm(d.get('ph')),name=String(d.get('n')).trim();
+if(!/^05\d{8}$/.test(ph)){lmsg.textContent='اكتب رقم الجوال بصيغة 05xxxxxxxx';return}
+if(!db){const all=loc.get('ranaq-cards')||{};card=all[ph]||{name,phone:ph,stamps:0,rewards:0};all[ph]=card;loc.set('ranaq-cards',all);drawL();lmsg.textContent='بطاقتك جاهزة.';return}
+try{const ref=db.collection('cards').doc(ph),sn=await ref.get();if(!sn.exists){await ref.set({name,phone:ph,stamps:0,rewards:0,created:Date.now()});lmsg.textContent='أهلًا بك في أصدقاء رَنَق.'}else lmsg.textContent='رجّعنا لك بطاقتك.';watch(ph)}catch(err){lmsg.textContent='تعذّر فتح البطاقة، جرّب مرة ثانية.'}});
+$('#staff').addEventListener('click',async e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(!card){lmsg.textContent='افتح بطاقة العميل أولًا برقم جواله.';return}
+const c={...card};if(a==='add'&&c.stamps<GOAL)c.stamps++;else if(a==='undo'&&c.stamps>0)c.stamps--;else if(a==='redeem'&&c.stamps>=GOAL){c.stamps=0;c.rewards=(c.rewards||0)+1}else return;
+c.updated=Date.now();if(db){try{await db.collection('cards').doc(c.phone).set(c)}catch(err){lmsg.textContent='تعذّر الحفظ.'}}else{const all=loc.get('ranaq-cards')||{};all[c.phone]=c;loc.set('ranaq-cards',all);card=c;drawL()}});
+
+const showLocalOrders=()=>{const t0=new Date();t0.setHours(0,0,0,0);const os=(loc.get('ranaq-orders')||[]).filter(o=>o.at>=+t0).sort((a,b)=>b.at-a.at);const box=$('#orders');box.innerHTML=os.length?'':'<div>ما فيه طلبات اليوم.</div>';os.forEach(o=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=`${o.ref} · ${o.branch}`;d.append(b,document.createElement('br'),document.createTextNode((o.items||[]).map(i=>`${i.q} × ${i.n}`).join('، ')));box.append(d)})};
+$('#pinbtn').addEventListener('click',()=>{const i=$('#pin');i.hidden=false;i.value='';i.focus()});
+$('#pin').addEventListener('input',e=>{if(e.target.value===PIN){$('#staff').classList.add('on');e.target.hidden=true;$('#pinbox').hidden=true;if(!db)showLocalOrders()}});
+
+const resetF=()=>{if(!staff){$('#staff').classList.remove('on');$('#pinbox').hidden=false;$('#pin').hidden=true}card=null;if(unsub){unsub();unsub=null}$('#lform').reset();lmsg.textContent='';drawL()};
+$('#openF').addEventListener('click',()=>{resetF();fs.classList.add('on')});$('#fx').addEventListener('click',()=>{fs.classList.remove('on');resetF()});
+fs.addEventListener('click',e=>{if(e.target===fs){fs.classList.remove('on');resetF()}});
+drawL();
+(async()=>{try{db=await claude.use('db')}catch(e){db=null}
+try{const u=await claude.use('user');staff=!!(u&&await u.canEdit())}catch(e){}
+if(staff){$('#staff').classList.add('on');if(db){const t0=new Date();t0.setHours(0,0,0,0);db.collection('orders').onSnapshot(sn=>{const os=sn.docs.map(d=>d.data()).filter(o=>o.at>=+t0).sort((a,b)=>b.at-a.at);
+const box=$('#orders');box.innerHTML=os.length?'':'<div>ما فيه طلبات اليوم.</div>';os.forEach(o=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=`${o.ref} · ${o.branch}`;d.append(b,document.createElement('br'),document.createTextNode((o.items||[]).map(i=>`${i.q} × ${i.n}`).join('، ')));box.append(d)})},()=>{})}}})();
+/* تحية حسب الوقت */
+const h=new Date().getHours();
+const g=h>=5&&h<11?'صباح الخير، أول دفعة من مخبوزاتنا خرجت للتو.':h>=11&&h<16?'ظهيرة هادئة، وفنجان يعيد ترتيب اليوم.':h>=16&&h<20?'مساء الخير، وقت القهوة مع من تحب.':'ليلٌ هادئ، وفنجان أخير قبل نهاية اليوم.';
+$('#gr').textContent=g;$('#igr').textContent=g;
+
+/* شاشة الترحيب: تختفي باللمس وترجع بعد دقيقة بلا استخدام */
+const idle=$('#idle');let it;
+const wake=()=>{idle.classList.remove('on');clearTimeout(it);it=setTimeout(()=>{close();cur='all';draw();idle.classList.add('on')},60000)};
+idle.addEventListener('click',wake);idle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')wake()});
+['pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{if(!idle.classList.contains('on')){clearTimeout(it);it=setTimeout(()=>{close();cur='all';draw();idle.classList.add('on')},60000)}},{passive:true,capture:true}));
+}
+</script>
+</body>
+</html>
